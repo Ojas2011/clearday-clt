@@ -50,3 +50,11 @@ Frontend: http://localhost:5173
 **Then open:**
 
 http://localhost:5173
+
+## Deployment
+
+The backend can be deployed to Render using the included `render.yaml`. Set
+`CORS_ORIGINS` to the Vercel deployment URL.
+
+Deploy `frontend/` as a Vercel project and set `VITE_API_URL` to the Render
+backend URL, for example `https://clearday-clt-api.onrender.com`.

@@ -7,6 +7,8 @@ import ProfileSelector from "./components/ProfileSelector";
 import ScoreChart from "./components/ScoreChart";
 import Toolbar from "./components/Toolbar";
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+
 export default function App() {
   const [locations, setLocations] = useState([]);
   const [overview, setOverview] = useState([]);
@@ -32,7 +34,7 @@ export default function App() {
 }, [darkMode]);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/locations")
+    fetch(`${API_BASE_URL}/api/locations`)
       .then((res) => res.json())
       .then((data) => setLocations(data))
       .catch((err) => console.error("Failed to load locations", err));
@@ -40,7 +42,7 @@ export default function App() {
 
   const fetchOverview = async (prof) => {
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/overview?profile=${prof}`);
+      const res = await fetch(`${API_BASE_URL}/api/overview?profile=${prof}`);
       if (!res.ok) throw new Error("Overview data unavailable");
       const json = await res.json();
       setOverview(json);
@@ -53,7 +55,7 @@ export default function App() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/conditions?location_id=${locId}&profile=${prof}`);
+      const res = await fetch(`${API_BASE_URL}/api/conditions?location_id=${locId}&profile=${prof}`);
       if (!res.ok) {
         const errData = await res.json();
         throw new Error(errData.detail || "Data source unavailable");
